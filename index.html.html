@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta property="og:title" content="მარიამის დაბადების დღე 🌹"/>
+
+  <meta property="og:description" content="გიწვევ ჩემი 24 წლის აღნიშვნაზე — 28 აპრილი, 2026"/>
+  <meta name="theme-color" content="#c0001a"/>
+  <title>მარიამის დაბადების დღე</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Cinzel:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #c0001a;
+      --red-deep: #8b0000;
+      --red-bright: #e8002a;
+      --red-pale: #fff0f0;
+      --ink: #1a0505;
+      --cream: #fdfaf6;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at 50% 30%, #fce8e8 0%, #f5dede 45%, #ead8d0 100%);
+      font-family: 'Cormorant Infant', serif;
+      padding: 24px 16px 40px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Floating rose petals */
+    .petal {
+      position: fixed;
+      border-radius: 50% 0 50% 0;
+      background: var(--red);
+      pointer-events: none;
+      animation: petalFloat linear infinite;
+      z-index: 0;
+    }
+    @keyframes petalFloat {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      8%   { opacity: 0.18; }
+      92%  { opacity: 0.12; }
+      100% { transform: translateY(-15vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Sparkle stars */
+    .sparkle {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: var(--red-bright);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkleTwinkle ease-in-out infinite;
+      z-index: 0;
+    }
+    @keyframes sparkleTwinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 0.7; transform: scale(1.5); }
+    }
+
+    /* Card */
+    .card-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      animation: cardEntry 1.4s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes cardEntry {
+      from { opacity: 0; transform: translateY(50px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 0 0 1px #d4a0a0,
+        0 0 0 5px var(--cream),
+        0 0 0 6px #c0001a33,
+        0 0 0 10px var(--cream),
+        0 0 0 11px #c0001a18,
+        0 28px 70px rgba(192,0,26,0.25),
+        0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    /* Top stripe */
+    .stripe {
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #5c0000, #8b0000, #c0001a, #ff1a35, #e8002a, #c0001a, #8b0000, #5c0000);
+      box-shadow: 0 3px 14px rgba(192,0,26,0.55);
+    }
+    .stripe.bottom {
+      box-shadow: 0 -3px 14px rgba(192,0,26,0.55);
+    }
+
+    /* Card body */
+    .card-body {
+      padding: 40px 36px 44px;
+    }
+    @media (max-width: 400px) {
+      .card-body { padding: 32px 24px 36px; }
+    }
+
+    /* Corner ornaments */
+    .corner {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+    }
+    .corner svg { width: 100%; height: 100%; }
+    .corner.tl { top: 8px; left: 0; }
+    .corner.tr { top: 8px; right: 0; transform: scaleX(-1); }
+    .corner.bl { bottom: 8px; left: 0; transform: scaleY(-1); }
+    .corner.br { bottom: 8px; right: 0; transform: scale(-1); }
+
+    /* Section: you are invited */
+    .invited-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      animation: riseUp 0.8s 0.4s both;
+    }
+    .invited-line::before, .invited-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+    }
+    .invited-line::before { background: linear-gradient(90deg, transparent, var(--red)); }
+    .invited-line::after  { background: linear-gradient(90deg, var(--red), transparent); }
+    .invited-line span {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--red);
+      white-space: nowrap;
+    }
+
+    /* Name */
+    .name-hero {
+      text-align: center;
+      margin-bottom: 6px;
+      animation: riseUp 0.8s 0.55s both;
+    }
+    .name-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(52px, 16vw, 76px);
+      color: var(--red);
+      display: block;
+      line-height: 1.1;
+      text-shadow: 2px 4px 0 #f5b0b0, 0 0 40px rgba(192,0,26,0.2);
+      letter-spacing: 2px;
+    }
+
+    /* Age block */
+    .age-block {
+      text-align: center;
+      margin-bottom: 8px;
+      animation: riseUp 0.8s 0.68s both;
+    }
+    .age-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(80px, 24vw, 108px);
+      font-weight: 700;
+      color: var(--red);
+      line-height: 0.88;
+      display: block;
+      letter-spacing: -4px;
+      text-shadow: 2px 4px 0 #f5b0b0, 4px 8px 0 #e89090, 0 0 50px rgba(192,0,26,0.22);
+    }
+    .birthday-sub {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(20px, 6vw, 26px);
+      color: var(--ink);
+      display: block;
+      margin-top: 6px;
+      letter-spacing: 1px;
+      opacity: 0.82;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 22px 0;
+      animation: riseUp 0.8s 0.78s both;
+    }
+    .div-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--red-deep), var(--red), var(--red-deep), transparent);
+    }
+    .div-rose { font-size: 20px; }
+
+    /* Invite text */
+    .invite-text {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: riseUp 0.8s 0.88s both;
+    }
+    .invite-text p {
+      font-size: clamp(15px, 4.2vw, 17.5px);
+      font-weight: 300;
+      font-style: italic;
+      color: #3a1515;
+      line-height: 1.95;
+      letter-spacing: 0.3px;
+    }
+    .invite-text .highlight {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--red);
+      font-size: clamp(16px, 4.5vw, 19px);
+      font-weight: 400;
+    }
+
+    /* Details box */
+    .details-box {
+      border: 1px solid #d4a0a0;
+      background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 20px;
+      animation: riseUp 0.8s 1s both;
+      position: relative;
+      margin-bottom: 26px;
+    }
+    .details-box::before {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid #c0001a18;
+      pointer-events: none;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 4px;
+    }
+    .detail-icon { font-size: 20px; margin-bottom: 2px; }
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 8.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+    .detail-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(15px, 4vw, 17px);
+      color: var(--ink);
+      line-height: 1.3;
+    }
+    .detail-sub {
+      font-size: 12px;
+      color: #999;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      animation: riseUp 0.8s 1.12s both;
+    }
+    .footer-rule {
+      width: 40px;
+      height: 2px;
+      background: var(--red);
+      margin: 0 auto 14px;
+      box-shadow: 0 0 8px rgba(192,0,26,0.4);
+    }
+    .footer p {
+      font-family: 'Cinzel', serif;
+      font-size: 9.5px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #c0001a99;
+    }
+
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tap / open animation hint */
+    .open-hint {
+      text-align: center;
+      margin-top: 18px;
+      animation: hintFade 1s 2.5s both;
+    }
+    .open-hint span {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c0001a88;
+    }
+    @keyframes hintFade {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  // Petals
+  [
+    {w:55,h:36,l:5, delay:0,   dur:13},
+    {w:38,h:26,l:20,delay:3.5, dur:17},
+    {w:70,h:46,l:48,delay:1,   dur:15},
+    {w:32,h:22,l:68,delay:6,   dur:19},
+    {w:50,h:34,l:82,delay:2.2, dur:12},
+    {w:42,h:28,l:35,delay:8,   dur:16},
+    {w:28,h:18,l:90,delay:4,   dur:20},
+  ].forEach(p => {
+    const el = document.createElement('div');
+    el.className = 'petal';
+    el.style.cssText = `width:${p.w}px;height:${p.h}px;left:${p.l}%;animation-duration:${p.dur}s;animation-delay:${p.delay}s;`;
+    document.body.appendChild(el);
+  });
+
+  // Sparkles
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${2+Math.random()*3}s;animation-delay:${Math.random()*4}s;`;
+    document.body.appendChild(s);
+  }
+</script>
+
+<div class="card-wrap">
+  <div class="card">
+    <div class="stripe"></div>
+
+    <!-- Corner ornaments -->
+    <div class="corner tl">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M2 2 L2 28 Q2 2 28 2 Z" stroke="#c0001a" stroke-width="1.2" fill="none"/>
+        <path d="M2 2 L2 42 Q2 2 42 2 Z" stroke="#c0001a" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <circle cx="2" cy="2" r="2.5" fill="#c0001a"/>
+        <path d="M9 2 Q9 9 2 9" stroke="#c0001a" stroke-width="0.8" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="corner tr">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M2 2 L2 28 Q2 2 28 2 Z" stroke="#c0001a" stroke-width="1.2" fill="none"/>
+        <path d="M2 2 L2 42 Q2 2 42 2 Z" stroke="#c0001a" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <circle cx="2" cy="2" r="2.5" fill="#c0001a"/>
+        <path d="M9 2 Q9 9 2 9" stroke="#c0001a" stroke-width="0.8" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="corner bl">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M2 2 L2 28 Q2 2 28 2 Z" stroke="#c0001a" stroke-width="1.2" fill="none"/>
+        <path d="M2 2 L2 42 Q2 2 42 2 Z" stroke="#c0001a" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <circle cx="2" cy="2" r="2.5" fill="#c0001a"/>
+        <path d="M9 2 Q9 9 2 9" stroke="#c0001a" stroke-width="0.8" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="corner br">
+      <svg viewBox="0 0 64 64" fill="none">
+        <path d="M2 2 L2 28 Q2 2 28 2 Z" stroke="#c0001a" stroke-width="1.2" fill="none"/>
+        <path d="M2 2 L2 42 Q2 2 42 2 Z" stroke="#c0001a" stroke-width="0.5" fill="none" opacity="0.4"/>
+        <circle cx="2" cy="2" r="2.5" fill="#c0001a"/>
+        <path d="M9 2 Q9 9 2 9" stroke="#c0001a" stroke-width="0.8" fill="none" opacity="0.6"/>
+      </svg>
+    </div>
+
+    <div class="card-body">
+
+      <!-- You are cordially invited -->
+      <div class="invited-line">
+        <span>You Are Cordially Invited</span>
+      </div>
+
+      <!-- Mariam name in script -->
+      <div class="name-hero">
+        <span class="name-script">Mariam</span>
+      </div>
+
+      <!-- 24 -->
+      <div class="age-block">
+        <span class="age-number">24</span>
+        <span class="birthday-sub">A Birthday Soirée</span>
+      </div>
+
+      <!-- Divider -->
+      <div class="divider">
+        <div class="div-line"></div>
+        <div class="div-rose">🌹</div>
+        <div class="div-line"></div>
+      </div>
+
+      <!-- Invite text -->
+      <div class="invite-text">
+        <p>
+          Grace me with your presence as I step into<br/>
+          <span class="highlight">the twenty-fourth year of my story —</span><br/>
+          a chapter written in love, laughter<br/>
+          &amp; luminous memories.<br/><br/>
+          No gift could surpass the honour<br/>of you beside me.
+        </p>
+      </div>
+
+      <!-- Details -->
+      <div class="details-box">
+        <div class="detail-item">
+          <div class="detail-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="4" width="20" height="18" rx="2" fill="#fff0f0" stroke="#c0001a" stroke-width="1.5"/><rect x="2" y="4" width="20" height="6" rx="2" fill="#c0001a"/><line x1="7" y1="2" x2="7" y2="6" stroke="#c0001a" stroke-width="1.5" stroke-linecap="round"/><line x1="17" y1="2" x2="17" y2="6" stroke="#c0001a" stroke-width="1.5" stroke-linecap="round"/><text x="12" y="19" text-anchor="middle" font-family="Playfair Display, serif" font-size="7" font-weight="700" fill="#c0001a">28</text></svg></div>
+          <div class="detail-label">Date</div>
+          <div class="detail-value">April 28</div>
+          <div class="detail-sub">2026</div>
+        </div>
+        <div class="detail-item">
+          <div class="detail-icon">🕖</div>
+          <div class="detail-label">Hour</div>
+          <div class="detail-value">7:00 PM</div>
+          <div class="detail-sub">Evening</div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="footer-rule"></div>
+        <p>Kindly RSVP &nbsp;·&nbsp; Black Tie &nbsp;·&nbsp; Dress to Enchant</p>
+      </div>
+
+    </div>
+    <div class="stripe bottom"></div>
+  </div>
+
+  <div class="open-hint">
+    <span>🌹 &nbsp; share this link with your guests &nbsp; 🌹</span>
+  </div>
+</div>
+
+</body>
+</html>
